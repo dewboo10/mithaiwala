@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts are loaded in index.html ── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Khand', sans-serif;
+    background-color: #FFF8EC;
+    color: #2C1810;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* ── Slanted CTA button ── */
+  .btn-primary {
+    @apply inline-block px-9 py-3.5 font-body font-semibold tracking-widest uppercase text-sm text-white
+           bg-gradient-to-r from-saffron to-rose
+           transition-all duration-300 cursor-pointer border-0 outline-none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .btn-primary:hover {
+    @apply -translate-y-1 shadow-[0_10px_30px_rgba(232,130,26,0.45)];
+  }
+
+  .btn-outline {
+    @apply inline-block px-9 py-3 font-body font-semibold tracking-widest uppercase text-sm
+           border-2 border-gold text-gold bg-transparent
+           transition-all duration-300 cursor-pointer outline-none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .btn-outline:hover {
+    @apply bg-gold text-dark-brown -translate-y-1;
+  }
+
+  /* ── Section tag pill ── */
+  .section-tag {
+    @apply inline-block text-saffron text-xs tracking-[5px] uppercase font-semibold mb-3 font-body;
+  }
+
+  /* ── Ornament divider ── */
+  .ornament-line {
+    @apply flex items-center justify-center gap-4 my-5;
+  }
+  .ornament-line .line {
+    @apply w-16 h-px bg-gold;
+  }
+}
+
+@layer utilities {
+  /* ── Marquee animation ── */
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+
+  /* ── Subtle rangoli texture overlay ── */
+  .rangoli-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8960A' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .font-guj {
+    font-family: 'Noto Serif Gujarati', serif;
+  }
+}
+
+/* ── Keyframes (Tailwind can't generate all of these) ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-16px) rotate(8deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spinSlow {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.animate-float        { animation: float 6s ease-in-out infinite; }
+.animate-fade-up      { animation: fadeUp 0.8s ease both; }
+.animate-spin-slow    { animation: spinSlow 70s linear infinite; }
